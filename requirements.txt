@@ -1,2 +1,3 @@
+latest-chrome-ua
 modelscope>=1.40.0,<2
 requests>=2.25

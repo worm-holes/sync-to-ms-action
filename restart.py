@@ -3,6 +3,7 @@ import time
 import argparse
 import requests
 from modelscope import HubApi
+from latest_chrome_ua import latest_chrome_ua
 
 
 def restart_studio(
@@ -16,10 +17,7 @@ def restart_studio(
     status_api = f"{endpoint}/api/v1/studio/{repo}/status"
     reboot_api = f"{endpoint}/api/v1/studio/{repo}/reset_restart"
     try:
-        header = {
-            "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
-            "Cookie": token2ck(token),
-        }
+        header = {"User-Agent": latest_chrome_ua(), "Cookie": token2ck(token)}
         response = requests.put(reboot_api, headers=header)
         response.raise_for_status()
         time.sleep(hold)
